@@ -533,6 +533,7 @@ function loadPosts(){
     if(res.error){ gridEl.innerHTML='<p style="color:#b91c1c">Could not load guides.</p>'; return; }
     GUIDES=(res.data||[]).map(mapRow);
     dataLoaded=true;
+    buildChips();
     render(false);
     if(typeof renderPins==="function") renderPins();
     openGuideByHash();
