@@ -180,8 +180,8 @@ footer p, footer li{font-size:.86rem; color:var(--ink2)}
 footer ul{padding-left:18px}
 footer p a{display:inline-flex; align-items:center; min-height:44px; padding:0 2px}
 .foot-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px}
-.toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(80px); background:var(--ink); color:var(--bg); padding:11px 18px; border-radius:99px; font-weight:700; font-size:.9rem; transition:transform .3s ease; z-index:60; max-width:calc(100vw - 32px); text-align:center}
-.toast.show{transform:translateX(-50%) translateY(0)}
+.toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(80px); background:var(--ink); color:var(--bg); padding:11px 18px; border-radius:99px; font-weight:700; font-size:.9rem; transition:transform .3s ease, visibility .3s ease; visibility:hidden; pointer-events:none; z-index:60; max-width:calc(100vw - 32px); text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0); visibility:visible}
 
 /* ---------- alive: scroll reveal, modal boxes, progress, back-to-top ---------- */
 /* scroll progress bar (positioning here so the layout holds even if the
@@ -250,7 +250,7 @@ dialog[open]{animation:fadeIn .35s ease}
 .adm-btns{display:flex;gap:8px;flex-shrink:0}
 .adm-field{margin-bottom:14px}
 .adm-field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px}
-.adm-field input,.adm-field select,.adm-field textarea{width:100%;padding:10px 12px;border:1px solid var(--line,#cbd5e1);border-radius:10px;font:inherit;background:#fff}
+.adm-field input,.adm-field select,.adm-field textarea{width:100%;padding:10px 12px;border:1px solid var(--line,#cbd5e1);border-radius:10px;font:inherit;background:var(--surface,#fff);color:var(--ink,#1e293b)}
 .adm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:640px){.adm-grid2{grid-template-columns:1fr}}
 .adm-err{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:10px 12px;border-radius:10px;margin-bottom:14px;font-size:.9rem}
@@ -266,7 +266,7 @@ dialog[open]{animation:fadeIn .35s ease}
 <header class="topbar"><div class="wrap topbar-in">
   <a class="logo" href="#top" data-home><span class="logo-mark" aria-hidden="true">🌱</span>Grow Easy</a>
   <nav class="navlinks" aria-label="Main">
-    <a href="#guides" data-home-link>Guides</a><a href="#pins" data-home-link>Pin Studio</a><a href="#calendar" data-home-link>Free Calendar</a><a href="#about" data-page="about">About</a><a href="#privacy" data-page="privacy">Privacy</a><a href="#contact" data-page="contact">Contact</a> · <a href="#admin" data-page="admin">Admin</a>
+    <a href="#guides" data-home-link>Guides</a><a href="#pins" data-home-link>Pin Studio</a><a href="#calendar" data-home-link>Free Calendar</a><a href="#about" data-page="about">About</a><a href="#privacy" data-page="privacy">Privacy</a><a href="#contact" data-page="contact">Contact</a><a href="#admin" data-page="admin">Admin</a>
   </nav>
   <button class="kbtn" id="kbtn" type="button">Search · Ctrl K</button>
 </div></header>
@@ -406,13 +406,13 @@ dialog[open]{animation:fadeIn .35s ease}
   </form>
 </div></section>
 
-<section id="adminPage" class="subpage"><div class="wrap"><div class="adm-wrap">
+<section id="adminPage" class="pageview"><div class="wrap"><div class="adm-wrap">
   <div class="adm-card">
     <h1 style="margin-top:0">Grow Easy Admin</h1>
     <form id="adm-login" style="max-width:400px">
       <p style="color:var(--ink2,#64748b)">Sign in with your Supabase account to add, edit, or delete guides.</p>
       <div id="adm-login-error" class="adm-err" hidden></div>
-      <div class="adm-field"><label for="adm-email">Email</label><input id="adm-email" type="email" required value="mahfuz@gmail.com" /></div>
+      <div class="adm-field"><label for="adm-email">Email</label><input id="adm-email" type="email" required /></div>
       <div class="adm-field"><label for="adm-password">Password</label><input id="adm-password" type="password" required /></div>
       <button type="submit" class="adm-btn" id="adm-login-btn">Sign in</button>
     </form>
@@ -487,7 +487,7 @@ dialog[open]{animation:fadeIn .35s ease}
 </div></footer>
 
 <dialog id="guideModal" aria-labelledby="modalTitle"><div class="modal-in" id="modalIn"></div></dialog>
-<div class="toast" id="toast" role="status">Copied</div>
+<div class="toast" id="toast" role="status"></div>
 <button id="toTop" type="button" aria-label="Back to top" class="fixed">↑</button>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -687,6 +687,7 @@ var PIN_BANDS=[
 var pinGrid=document.getElementById("pinGrid");
 function renderPins(){
   var guide=GUIDES[0];
+  if(!guide) return;
   pinGrid.innerHTML="";
   PIN_BANDS.forEach(function(d){
     var el=document.createElement("article"); el.className="pin";
@@ -702,7 +703,6 @@ function renderPins(){
     pinGrid.appendChild(el);
   });
 }
-renderPins();
 
 /* ---------- deep links: #guide-<slug> opens that guide ---------- */
 function openGuideByHash(){ var m=(location.hash||"").match(/^#guide-(.+)$/); if(!m) return; var found=null; GUIDES.forEach(function(x){ if(x.slug===m[1]) found=x; }); if(found) openGuide(found); }
@@ -727,22 +727,24 @@ tIn.addEventListener("input",checkTitle);
 /* ---------- About / Privacy / Contact pages ---------- */
 var homeView=document.getElementById("homeView");
 var pages={about:document.getElementById("aboutPage"), privacy:document.getElementById("privacyPage"), contact:document.getElementById("contactPage"), admin:document.getElementById("adminPage")};
-function showHome(){
+function showHome(skipHash){
   homeView.style.display="";
-  Object.keys(pages).forEach(function(k){ pages[k].classList.remove("show"); });
+  Object.keys(pages).forEach(function(k){ if(pages[k]) pages[k].classList.remove("show"); });
   document.querySelectorAll("[data-page]").forEach(function(a){ a.removeAttribute("aria-current"); });
+  if(!skipHash && location.hash!=="#top") history.replaceState(null,"","#top");
   window.scrollTo({top:0, behavior:"smooth"});
 }
 function showPage(key){
   homeView.style.display="none";
   if(key==="admin") initAdmin();
-  Object.keys(pages).forEach(function(k){ pages[k].classList.toggle("show", k===key); });
+  Object.keys(pages).forEach(function(k){ if(pages[k]) pages[k].classList.toggle("show", k===key); });
   document.querySelectorAll("[data-page]").forEach(function(a){ if(a.getAttribute("data-page")===key) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  if(location.hash!=="#"+key) history.replaceState(null,"","#"+key);
   window.scrollTo({top:0, behavior:"smooth"});
 }
 document.querySelectorAll("[data-page]").forEach(function(a){ a.addEventListener("click",function(e){ e.preventDefault(); showPage(a.getAttribute("data-page")); }); });
-document.querySelectorAll("[data-back]").forEach(function(b){ b.addEventListener("click",showHome); });
-document.querySelectorAll("[data-home],[data-home-link]").forEach(function(a){ a.addEventListener("click",function(){ showHome(); }); });
+document.querySelectorAll("[data-back]").forEach(function(b){ b.addEventListener("click",function(){ showHome(); }); });
+document.querySelectorAll("[data-home],[data-home-link]").forEach(function(a){ a.addEventListener("click",function(){ showHome(a.hasAttribute("data-home-link")); }); });
 
 /* ---------- contact form: opens the visitor's email app ---------- */
 var cf=document.getElementById("contactForm");
@@ -940,9 +942,15 @@ function saveAdminPost(e){
 }
 window.addEventListener("hashchange", function(){
   if(location.hash==="#admin") showPage("admin");
+  else if(location.hash==="#about") showPage("about");
+  else if(location.hash==="#privacy") showPage("privacy");
+  else if(location.hash==="#contact") showPage("contact");
   else if(location.hash.indexOf("#guide-")===0) openGuideByHash();
 });
 if(location.hash==="#admin") showPage("admin");
+else if(location.hash==="#about") showPage("about");
+else if(location.hash==="#privacy") showPage("privacy");
+else if(location.hash==="#contact") showPage("contact");
 loadPosts();
 
 </script>
