@@ -11,6 +11,9 @@
 <meta property="og:description" content="Growing tomatoes in pots fails for seven simple reasons: pots too small, weak soil, daily light watering, no support, late feeding, crowded plants and wet leaves. Fix these and one healthy plant gives you tomatoes from mid-summer to autumn.">
 <meta property="og:url" content="https://groweasy-lac.vercel.app/guide/growing-tomatoes-in-pots/">
 <meta property="og:image" content="https://uienjtdtsyeppurzwqwt.supabase.co/storage/v1/object/public/grow-easy-images/garden-tomatoes.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3076310103347341" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -35,33 +38,82 @@
 }
 </script>
 <style>
-  body { margin: 0; background: #F7FAF5; color: #1D2B1F;
-         font-family: Georgia, 'Times New Roman', serif; line-height: 1.7; }
-  header { background: #2E6F40; color: #fff; padding: 14px 20px; }
-  header a { color: #fff; text-decoration: none; font-weight: bold; font-size: 1.2rem; font-family: system-ui, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 26px 20px 52px; }
-  h1 { font-size: 2rem; line-height: 1.25; margin: 0.4em 0 0.3em; }
-  h2, h3 { color: #2E6F40; margin-top: 1.5em; font-family: system-ui, sans-serif; }
-  .meta { color: #5c635e; font-family: system-ui, sans-serif; font-size: 0.92rem; margin-bottom: 1.2em; }
-  img.hero { width: 100%; max-height: 440px; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 1.4em; }
-  ul, ol { padding-left: 1.4em; }
-  li { margin-bottom: 0.45em; }
-  table { width: 100%; border-collapse: collapse; margin: 1.2em 0; font-family: system-ui, sans-serif; font-size: 0.95rem; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #ddd; }
-  a.back { color: #2E6F40; font-family: system-ui, sans-serif; font-weight: 600; text-decoration: none; }
-  footer { text-align: center; color: #5c635e; padding: 24px; border-top: 1px solid #e2ddd5; font-family: system-ui, sans-serif; font-size: 0.9rem; }
-  footer a { color: #2E6F40; }
+
+  :root{
+    --bg:#f4f7f1; --surface:#ffffff; --surface2:#eaf0e4;
+    --ink:#1c2a1e; --muted:#4a5a4c; --line:#d7e0d0;
+    --accent:#1e5c33; --accent-ink:#ffffff; --accent-soft:#eaf0e4;
+    --shadow:0 10px 30px rgba(28,42,30,.10); --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10160f; --surface:#1a221a; --surface2:#222d21;
+      --ink:#eef3ea; --muted:#b9c6b6; --line:#33402f;
+      --accent:#4cb36e; --accent-ink:#10160f; --accent-soft:#222d21;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.68; -webkit-font-smoothing:antialiased; }
+  header.site{ position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 90%, transparent);
+               backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .head-in{ max-width:1180px; margin:0 auto; padding:11px 20px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .brand{ display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); }
+  .brand-mark{ width:38px; height:38px; border-radius:50%; background:var(--accent); color:var(--accent-ink);
+                display:grid; place-items:center; font-weight:800; font-size:1rem; flex:none; }
+  .brand-name{ font-family:"Newsreader",Georgia,serif; font-weight:700; font-size:1.25rem; display:block; line-height:1.1; }
+  .brand-tag{ font-size:.78rem; color:var(--muted); display:block; }
+  nav.top{ margin-left:auto; display:flex; gap:4px; flex-wrap:wrap; }
+  nav.top a{ color:var(--ink); text-decoration:none; font-weight:600; font-size:.92rem; padding:8px 12px; border-radius:9px; }
+  nav.top a:hover{ background:var(--surface2); }
+  main{ max-width:800px; margin:0 auto; padding:28px 20px 56px; }
+  .back{ display:inline-block; color:var(--accent); text-decoration:none; font-weight:700; margin-bottom:14px; }
+  .pill{ display:inline-block; background:var(--accent-soft); color:var(--accent); font-weight:700;
+          font-size:.82rem; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+  h1{ font-family:"Newsreader",Georgia,serif; font-size:clamp(1.85rem,4vw,2.5rem); line-height:1.18; margin:0 0 10px; }
+  .meta{ color:var(--muted); font-size:.92rem; margin:0 0 18px; }
+  img.hero{ width:100%; max-height:440px; object-fit:cover; border-radius:var(--radius); box-shadow:var(--shadow); display:block; margin-bottom:22px; }
+  article.card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+                 padding:26px 28px; box-shadow:var(--shadow); }
+  article.card h2, article.card h3{ font-family:"Newsreader",Georgia,serif; color:var(--accent); margin:1.45em 0 0.45em; line-height:1.25; }
+  article.card h2:first-child{ margin-top:0; }
+  article.card p.lede{ font-size:1.08rem; color:var(--muted); margin-top:0; }
+  ul, ol{ padding-left:1.35em; }
+  li{ margin-bottom:0.5em; }
+  ul.checklist{ list-style:none; padding-left:0; }
+  ul.checklist li::before{ content:"✓ "; color:var(--accent); font-weight:800; }
+  .callout{ background:var(--surface2); border-left:4px solid var(--accent); padding:14px 16px; border-radius:8px; margin-top:1.4em; }
+  table{ width:100%; border-collapse:collapse; margin:1.2em 0; font-size:.95rem; }
+  th, td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th{ background:var(--surface2); font-weight:700; }
+  .swatches{ display:flex; flex-wrap:wrap; gap:10px; margin:1em 0; }
+  .swatch{ display:inline-flex; align-items:center; gap:7px; background:var(--surface2); padding:5px 11px; border-radius:999px; font-size:.88rem; }
+  .swatch i{ width:14px; height:14px; border-radius:50%; display:inline-block; border:1px solid rgba(0,0,0,.15); }
+  footer.site{ text-align:center; color:var(--muted); padding:28px 20px; border-top:1px solid var(--line); font-size:.9rem; }
+  footer.site a{ color:var(--accent); text-decoration:none; font-weight:600; }
+  @media (max-width:640px){ article.card{ padding:20px 18px; } }
 </style>
 </head>
 <body>
-<header><a href="/">Grow Easy</a></header>
+<header class="site">
+  <div class="head-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">🌱</span>
+      <span><span class="brand-name">Grow Easy</span><span class="brand-tag">Raised beds · Pots · Planting calendars</span></span>
+    </a>
+    <nav class="top" aria-label="Main"><a href="/#guides">Guides</a><a href="/#calendar">Free Calendar</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+  </div>
+</header>
 <main>
-  <p><a class="back" href="/">&larr; Back to Grow Easy</a></p>
+  <a class="back" href="/">&larr; Back to Grow Easy</a>
+  <div><span class="pill">By Plant</span></div>
   <h1>Growing Tomatoes in Pots: The 7 Mistakes That Kill Your Harvest</h1>
-  <p class="meta">By Mahfuz Ahmed &middot; By Plant &middot; Published 2026-12-02</p>
+  <p class="meta">By Mahfuz Ahmed &middot; Published 2026-12-02 &middot; Updated 2026-12-07</p>
   <img class="hero" src="https://uienjtdtsyeppurzwqwt.supabase.co/storage/v1/object/public/grow-easy-images/garden-tomatoes.webp" alt="A small balcony garden with grow bags, herb pots and a lettuce tray">
-  <p><strong>Growing tomatoes in pots fails for seven simple reasons: pots too small, weak soil, daily light watering, no support, late feeding, crowded plants and wet leaves. Fix these and one healthy plant gives you tomatoes from mid-summer to autumn.</strong></p>
-  
+  <article class="card">
+    <p class="lede"><strong>Growing tomatoes in pots fails for seven simple reasons: pots too small, weak soil, daily light watering, no support, late feeding, crowded plants and wet leaves. Fix these and one healthy plant gives you tomatoes from mid-summer to autumn.</strong></p>
+    
 <h3>Why potted tomatoes need different care than garden-bed tomatoes</h3>
 <p>Tomatoes are heavy drinkers and heavy feeders. In open ground, their roots spread 3 feet wide to find water and calcium. In a container, they depend 100% on what you put in the pot. Avoiding seven common beginner mistakes turns spindly, yellowing balcony plants into heavy, sweet summer harvests.</p>
 <h3>The 7 mistakes that kill potted tomato harvests</h3>
@@ -88,18 +140,18 @@
 <li>Tie the main stem to a strong cane as it grows.</li>
 <li>Feed weekly with tomato fertiliser once the first flowers open.</li>
 </ol>
-<h2>Outdoor checklist</h2><ul>
+<h2>Outdoor checklist</h2><ul class='checklist'>
 <li>Pot is 20 litres or more</li>
 <li>Strong cane or support in place</li>
 <li>Watering at the base, never over the leaves</li>
 <li>Tomato feed starts when first flowers open</li>
 <li>One plant per pot — no crowding</li>
 </ul>
-  <hr style="margin:2em 0;border:0;border-top:1px solid #e2ddd5">
-  <p><a class="back" href="/">&larr; Browse all guides on Grow Easy</a></p>
+  </article>
+  <p style="margin-top:24px"><a class="back" href="/">&larr; Browse all guides on Grow Easy</a></p>
 </main>
-<footer>
-  Grow Easy &middot; Beginner vegetable gardening in raised beds, pots &amp; balconies<br>
+<footer class="site">
+  <strong>Grow Easy</strong> &middot; Beginner vegetable gardening: raised beds, containers, balconies and planting calendars by zone.<br>
   <a href="/#about">About</a> &middot; <a href="/#privacy">Privacy Policy</a> &middot; <a href="/#contact">Contact (jhonskaul527@gmail.com)</a>
 </footer>
 </body>
