@@ -1,0 +1,22 @@
+# Grow Easy
+
+> Beginner vegetable gardening guides: raised bed plans, container gardening, planting calendars by zone, and easy crops for first-time growers.
+
+## Guides
+
+- [Raised Bed Vegetable Garden Layout: A 4×8 Plan for Beginners (Free Printable)](https://groweasy-lac.vercel.app/guide/raised-bed-layout-4x8/)
+- [What to Plant in March: Zone 6 Vegetable Planting Calendar](https://groweasy-lac.vercel.app/guide/what-to-plant-march-zone-6/)
+- [Container Gardening for Beginners: 12 Vegetables That Thrive in Pots](https://groweasy-lac.vercel.app/guide/container-gardening-beginners/)
+- [How to Start a Vegetable Garden From Scratch in a Weekend](https://groweasy-lac.vercel.app/guide/start-vegetable-garden-weekend/)
+- [Square Foot Gardening Plan: Grow 16 Plants in 4 Square Feet](https://groweasy-lac.vercel.app/guide/square-foot-gardening-plan/)
+- [Growing Tomatoes in Pots: The 7 Mistakes That Kill Your Harvest](https://groweasy-lac.vercel.app/guide/growing-tomatoes-in-pots/)
+- [Companion Planting Chart: What to Plant Together (and What Never To)](https://groweasy-lac.vercel.app/guide/companion-planting-chart/)
+- [Easy Vegetables to Grow for Beginners: 12 Crops That Almost Can't Fail](https://groweasy-lac.vercel.app/guide/easy-vegetables-beginners/)
+- [Balcony Vegetable Garden: How to Grow Food With No Yard](https://groweasy-lac.vercel.app/guide/balcony-vegetable-garden/)
+- [When to Start Seeds Indoors: A Month-by-Month Chart by Zone](https://groweasy-lac.vercel.app/guide/start-seeds-indoors-by-zone/)
+- [How to Grow Cabbage for Beginners (Cabbage Crush 2026)](https://groweasy-lac.vercel.app/guide/grow-cabbage-beginners/)
+- [What NOT to Plant Together: 26 Pairs to Avoid](https://groweasy-lac.vercel.app/guide/what-not-to-plant-together/)
+
+## More
+
+- [Sitemap](https://groweasy-lac.vercel.app/sitemap.xml)
