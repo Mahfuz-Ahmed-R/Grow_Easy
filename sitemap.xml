@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://groweasy-lac.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://groweasy-lac.vercel.app/guide/raised-bed-layout-4x8/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://groweasy-lac.vercel.app/guide/what-to-plant-march-zone-6/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://groweasy-lac.vercel.app/guide/container-gardening-beginners/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://groweasy-lac.vercel.app/guide/start-vegetable-garden-weekend/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://groweasy-lac.vercel.app/guide/square-foot-gardening-plan/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://groweasy-lac.vercel.app/guide/growing-tomatoes-in-pots/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://groweasy-lac.vercel.app/guide/companion-planting-chart/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://groweasy-lac.vercel.app/guide/easy-vegetables-beginners/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://groweasy-lac.vercel.app/guide/balcony-vegetable-garden/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://groweasy-lac.vercel.app/guide/start-seeds-indoors-by-zone/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://groweasy-lac.vercel.app/guide/grow-cabbage-beginners/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://groweasy-lac.vercel.app/guide/what-not-to-plant-together/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
