@@ -4,42 +4,45 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <div className="foot-grid">
-          <div>
-            <h3>Grow Easy</h3>
+        <div className="foot-cols">
+          <div className="foot-brand">
+            <b>Grow Easy</b>
             <p>
-              Beginner vegetable gardening: raised beds, containers, balconies
-              and planting calendars by zone. Start with the 4×8 raised bed
-              plan, then plant by your zone and month.
-            </p>
-            <p className="foot-links">
-              <Link href="/about">About</Link>
-              <Link href="/privacy">Privacy Policy</Link>
-              <Link href="/contact">Contact</Link>
+              Beginner vegetable gardening: raised beds, containers, balconies,
+              and zone-by-zone planting calendars built for small spaces.
             </p>
           </div>
           <div>
-            <h3>Sources</h3>
-            <ul>
-              <li>
-                Axiom Gardening Outlook study, 2026 — garden expansion plans
-              </li>
-              <li>
-                Pinterest Predicts 2026 —
-                business.pinterest.com/en-gb/pinterest-predicts
-              </li>
-              <li>
-                USDA Plant Hardiness Zone Map — planthardiness.ars.usda.gov
-              </li>
+            <span className="foot-head">Field Guides</span>
+            <ul className="foot-list">
+              <li><Link href="/#guides">All Crop Guides</Link></li>
+              <li><Link href="/#calendar">Planting Calendar</Link></li>
+              <li><Link href="/#guides">Raised Bed Plans</Link></li>
             </ul>
-            <p>
-              Planting dates are guides, not guarantees: your local last frost
-              date always wins. Check seed packets and local advice before
-              planting out.
-            </p>
+          </div>
+          <div>
+            <span className="foot-head">References</span>
+            <ul className="foot-list">
+              <li>Axiom Gardening Outlook 2026</li>
+              <li>USDA Plant Hardiness Zones</li>
+              <li>Pinterest Predicts 2026</li>
+            </ul>
+          </div>
+          <div>
+            <span className="foot-head">Publication</span>
+            <ul className="foot-list">
+              <li><Link href="/about">About</Link></li>
+              <li><Link href="/contact">Contact</Link></li>
+              <li><Link href="/privacy">Privacy Policy</Link></li>
+            </ul>
           </div>
         </div>
-        <p>© Grow Easy — beginner vegetable gardening guides, built December 2026.</p>
+        <div className="foot-bottom">
+          <span>© {new Date().getFullYear()} Grow Easy — Botanical Field Guide</span>
+          <span>
+            Planting dates are guides; your local last frost date always governs.
+          </span>
+        </div>
       </div>
     </footer>
   );

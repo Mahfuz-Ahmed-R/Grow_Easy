@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import fallbackRows from "@/data/fallback.json";
 
@@ -133,7 +134,7 @@ function getFallbackGuides(): Guide[] {
   return (fallbackRows as SupabaseRow[]).map(mapRow);
 }
 
-export async function getGuides(): Promise<Guide[]> {
+export const getGuides = cache(async (): Promise<Guide[]> => {
   try {
     const sb = getSupabaseClient();
     const { data, error } = await sb
@@ -149,9 +150,9 @@ export async function getGuides(): Promise<Guide[]> {
   } catch {
     return getFallbackGuides();
   }
-}
+});
 
-export async function getGuideBySlug(slug: string): Promise<Guide | null> {
+export const getGuideBySlug = cache(async (slug: string): Promise<Guide | null> => {
   try {
     const sb = getSupabaseClient();
     const { data, error } = await sb
@@ -169,7 +170,7 @@ export async function getGuideBySlug(slug: string): Promise<Guide | null> {
 
   const fallback = getFallbackGuides().find((g) => g.slug === slug);
   return fallback || null;
-}
+});
 
 export async function getRelatedGuides(
   guide: Guide,

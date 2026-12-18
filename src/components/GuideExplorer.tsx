@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Guide } from "@/lib/supabase";
 
@@ -130,9 +131,13 @@ export default function GuideExplorer({ guides }: { guides: Guide[] }) {
             ) : (
               slice.map((g) => (
                 <article key={g.slug} className="card">
-                  <Link href={`/guide/${g.slug}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={g.img} alt={g.alt} loading="lazy" />
+                  <Link href={`/guide/${g.slug}`} className="card-ph">
+                    <Image
+                      src={g.img}
+                      alt={g.alt || g.title}
+                      fill
+                      sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 380px"
+                    />
                   </Link>
                   <div className="c-body">
                     <h3>
