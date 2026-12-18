@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Newsreader, Public_Sans } from "next/font/google";
 import Script from "next/script";
@@ -99,6 +100,7 @@ export default async function RootLayout({
         <Header guides={quickGuides} />
         {children}
         <Footer />
+              <Analytics />
       </body>
     </html>
   );
