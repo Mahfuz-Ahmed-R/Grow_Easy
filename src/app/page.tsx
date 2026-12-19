@@ -45,8 +45,8 @@ export default async function HomePage() {
               Grow your first vegetables — <em>the easy way.</em>
             </h1>
             <p className="lead fade-up" style={{ animationDelay: "0.2s" }}>
-              Grow Easy helps first-time growers harvest real food in small
-              spaces — raised beds, pots, and sunny balconies. Exact spacing,
+              Grow Easy helps first-time growers harvest food in small
+              spaces — raised beds, pots, and sunny balconies. Clear spacing,
               plain-English steps, and frost-date calendars.
             </p>
             <p
@@ -125,7 +125,7 @@ export default async function HomePage() {
               <b>Check your frost zone</b>
               <p>
                 Match your USDA Zone 5–8 or UK region so you sow outdoors on the
-                exact right week.
+                right week for your zone.
               </p>
             </div>
             <div className="step3">

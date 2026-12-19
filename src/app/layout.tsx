@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: "Grow Easy — Beginner Vegetable Gardening",
     description:
-      "Grow Easy helps first-time gardeners grow real food in small spaces — raised beds, pots and balconies.",
+      "Grow Easy helps first-time gardeners grow food in small spaces — raised beds, pots and balconies.",
     siteName: "Grow Easy",
     locale: "en_US",
     images: [
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Grow Easy — Beginner Vegetable Gardening",
     description:
-      "Grow Easy helps first-time gardeners grow real food in small spaces — raised beds, pots and balconies.",
+      "Grow Easy helps first-time gardeners grow food in small spaces — raised beds, pots and balconies.",
     images: [HERO_OG_IMAGE],
   },
 };

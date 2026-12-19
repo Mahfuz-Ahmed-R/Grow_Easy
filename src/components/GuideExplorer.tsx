@@ -80,10 +80,7 @@ export default function GuideExplorer({ guides }: { guides: Guide[] }) {
           <div className="sec-head">
             <h2>Beginner gardening guides</h2>
             <p>
-              Search, filter and open any guide. Each one opens as a full guide
-              with step-by-step instructions, a checklist you can follow outside,
-              and its pin copy — title, description and topics — written with
-              the Pinterest rules: main search words first, no hashtags.
+              Search, filter and open any guide. Each one opens as a full guide with step-by-step instructions and a checklist you can follow outside.
             </p>
           </div>
           <div className="toolbar">
@@ -149,7 +146,7 @@ export default function GuideExplorer({ guides }: { guides: Guide[] }) {
                       <span className="tag">{g.category}</span>
                     </div>
                     <Link href={`/guide/${g.slug}`} className="openbtn">
-                      Open guide + pin copy →
+                      Open guide →
                     </Link>
                   </div>
                 </article>

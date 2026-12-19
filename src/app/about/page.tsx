@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "About Grow Easy",
   description:
-    "Grow Easy helps first-time gardeners grow real food in small spaces — raised beds, pots and balconies.",
+    "Grow Easy helps first-time gardeners grow food in small spaces — raised beds, pots and balconies.",
   alternates: { canonical: "/about" },
 };
 
@@ -19,8 +19,8 @@ export default function AboutPage() {
           About Grow Easy
         </h1>
         <p>
-          Grow Easy helps first-time gardeners grow real food in small spaces —
-          raised beds, pots and balconies — with clear steps, exact spacing, and
+          Grow Easy helps first-time gardeners grow food in small spaces —
+          raised beds, pots and balconies — with clear steps, clear spacing, and
           planting dates by zone and month.
         </p>
         <h3>Who it is for</h3>
@@ -38,8 +38,7 @@ export default function AboutPage() {
         </p>
         <h3>Who writes Grow Easy</h3>
         <p>
-          <strong>Mahfuz Ahmed</strong> — Home vegetable gardener and
-          beginner-gardening writer. Mahfuz writes practical, measurement-first
+          <strong>Mahfuz Ahmed</strong> — Beginner-gardening researcher and writer. Mahfuz writes practical, measurement-first
           guides for people growing food in small yards, raised beds and balcony
           containers.
         </p>
