@@ -84,6 +84,13 @@ export default async function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${manrope.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){if(window.location.pathname!=="/")return;var h=window.location.hash||"";if(h.indexOf("#guide-")!==0)return;var slug=h.slice(7);if(!slug)return;window.location.replace("/guide/"+slug+window.location.search);})();`,
+          }}
+        />
+      </head>
       <body>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-9JJRFKRW9G"
