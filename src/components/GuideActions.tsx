@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import SocialShare from "@/components/SocialShare";
 
 interface GuideActionsProps {
   url: string;
@@ -56,6 +57,12 @@ export default function GuideActions({
         <button type="button" className="copybtn" onClick={handleCopyLink}>
           🔗 Copy link
         </button>
+        <SocialShare
+          title={description}
+          url={url}
+          description=""
+          onToast={showToast}
+        />
       </div>
       <div className={`toast${toast ? " show" : ""}`} role="status">
         {toast}

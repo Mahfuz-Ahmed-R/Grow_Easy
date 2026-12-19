@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SocialShare from "@/components/SocialShare";
 
 export default function Footer() {
   return (
@@ -11,6 +12,7 @@ export default function Footer() {
               Beginner vegetable gardening: raised beds, containers, balconies,
               and zone-by-zone planting calendars built for small spaces.
             </p>
+            <SocialShare compact label="Share with friends" />
           </div>
           <div>
             <span className="foot-head">Field Guides</span>
