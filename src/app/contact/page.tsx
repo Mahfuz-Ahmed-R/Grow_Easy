@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { getSupabaseClient } from "@/lib/supabase";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -9,25 +10,50 @@ export default function ContactPage() {
   const [guide, setGuide] = useState("");
   const [msg, setMsg] = useState("");
   const [note, setNote] = useState("");
+  const [sending, setSending] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const cleanName = name.trim() || "Reader";
     const cleanMsg = msg.trim();
     const cleanEmail = email.trim();
-    if (!cleanMsg) {
-      setNote("Please write a message first.");
+    if (!/.+@.+\..+/.test(cleanEmail)) {
+      setNote("Please enter a valid email address so we can reply.");
       return;
     }
-    if (cleanEmail && !cleanEmail.includes("@")) {
-      setNote("That email address looks incomplete — please check it.");
+    if (cleanMsg.length < 10) {
+      setNote("Please write a message (at least 10 characters).");
       return;
     }
-    const subject = `Grow Easy contact${guide.trim() ? ` — ${guide.trim()}` : ""}`;
-    const body = `${cleanMsg}\n\n— ${name.trim()}${cleanEmail ? ` (${cleanEmail})` : ""}`;
-    setNote("Opening your email app…");
-    window.location.href = `mailto:jhonskaul527@gmail.com?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+    const fullMessage = guide.trim()
+      ? `[Guide: ${guide.trim()}]\n\n${cleanMsg}`
+      : cleanMsg;
+
+    setSending(true);
+    setNote("");
+    try {
+      const sb = getSupabaseClient();
+      const { error } = await sb.from("contact_messages").insert({
+        site: "grow-easy",
+        name: cleanName.slice(0, 100),
+        email: cleanEmail.slice(0, 200),
+        message: fullMessage.slice(0, 4000),
+        status: "new",
+      });
+      if (error) {
+        setNote("Could not send right now. Please try again.");
+        return;
+      }
+      setName("");
+      setEmail("");
+      setGuide("");
+      setMsg("");
+      setNote("Message sent! Thanks for writing to Grow Easy.");
+    } catch {
+      setNote("Network error while sending. Please try again.");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -91,8 +117,8 @@ export default function ContactPage() {
           {note}
         </p>
         <p>
-          <button className="btn" type="submit">
-            Open in my email app →
+          <button className="btn" type="submit" disabled={sending}>
+            {sending ? "Sending…" : "Send message →"}
           </button>
         </p>
       </form>

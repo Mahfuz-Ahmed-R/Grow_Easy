@@ -2,6 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import GuideActions from "@/components/GuideActions";
+import CommentsAndRatings from "@/components/CommentsAndRatings";
+import ReadingTools from "@/components/ReadingTools";
+import AuthorBox from "@/components/AuthorBox";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import AdSlot from "@/components/AdSlot";
+import InteractiveChecklist from "@/components/InteractiveChecklist";
+import ZoneHelper from "@/components/ZoneHelper";
 import { buildArticleJsonLd } from "@/lib/ld";
 import {
   getGuideBySlug,
@@ -89,9 +96,19 @@ export default async function GuideDetailPage({
         }}
       />
 
-      <Link className="guide-back" href="/">
-        &larr; Back to Grow Easy
-      </Link>
+      <Breadcrumbs
+        siteUrl={SITE_URL}
+        homeLabel="Guides"
+        category={guide.category}
+        title={guide.title}
+        currentUrl={articleUrl}
+      />
+      <ReadingTools
+        site="grow-easy"
+        slug={guide.slug}
+        title={guide.title}
+        containerSelector="article.guide-card"
+      />
       <div>
         <span className="guide-pill">{guide.category}</span>
       </div>
@@ -137,14 +154,24 @@ export default async function GuideDetailPage({
         {guide.checklist.length > 0 && (
           <>
             <h2>Outdoor checklist</h2>
-            <ul className="checklist">
-              {guide.checklist.map((item, i) => (
-                <li key={i}>{item}</li>
-              ))}
-            </ul>
+            <InteractiveChecklist
+              items={guide.checklist}
+              storageKey={`grow_easy_check_${guide.slug}`}
+            />
           </>
         )}
       </article>
+
+      <ZoneHelper />
+
+      <AuthorBox
+        siteName="Grow Easy"
+        nicheLine="Beginner-friendly vegetable gardening guides, raised bed plans, and simple growing checklists."
+      />
+
+      <AdSlot />
+
+      <CommentsAndRatings site="grow-easy" slug={guide.slug} itemLabel="guide" />
 
       {related.length > 0 && (
         <section className="related-section" aria-label="Related guides">

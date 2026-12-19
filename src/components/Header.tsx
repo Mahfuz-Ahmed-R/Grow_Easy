@@ -1,5 +1,7 @@
 "use client";
 
+import { resolveLegacyHash } from "@/lib/legacy-hash";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -25,15 +27,12 @@ export default function Header({ guides = [] }: { guides?: QuickGuideItem[] }) {
   // Legacy hash redirects (#about, #privacy, #contact, #admin, #guide-...)
   useEffect(() => {
     function handleHash() {
-      const h = window.location.hash || "";
-      if (h === "#about") router.replace("/about");
-      else if (h === "#privacy") router.replace("/privacy");
-      else if (h === "#contact") router.replace("/contact");
-      else if (h === "#admin") router.replace("/admin");
-      else if (h.startsWith("#guide-")) {
-        const slug = h.slice("#guide-".length);
-        if (slug) router.replace(`/guide/${slug}`);
-      }
+      const target = resolveLegacyHash(
+        window.location.hash,
+        window.location.search,
+        window.location.pathname
+      );
+      if (target) router.replace(target);
     }
     handleHash();
     window.addEventListener("hashchange", handleHash);

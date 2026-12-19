@@ -1,5 +1,7 @@
 "use client";
 
+import ModerationPanel from "@/components/ModerationPanel";
+
 import { useCallback, useEffect, useState } from "react";
 import {
   BUCKET,
@@ -534,6 +536,7 @@ export default function AdminPage() {
               </div>
             </div>
           )}
+          <ModerationPanel site="grow-easy" />
         </div>
       </div>
 
