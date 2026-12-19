@@ -25,14 +25,16 @@ export default function Header({ guides = [] }: { guides?: QuickGuideItem[] }) {
   // Legacy hash redirects (#about, #privacy, #contact, #admin, #guide-...)
   useEffect(() => {
     function handleHash() {
+      if (window.location.pathname !== "/") return;
       const h = window.location.hash || "";
-      if (h === "#about") router.replace("/about");
-      else if (h === "#privacy") router.replace("/privacy");
-      else if (h === "#contact") router.replace("/contact");
-      else if (h === "#admin") router.replace("/admin");
+      const search = window.location.search;
+      if (h === "#about") router.replace(`/about${search}`);
+      else if (h === "#privacy") router.replace(`/privacy${search}`);
+      else if (h === "#contact") router.replace(`/contact${search}`);
+      else if (h === "#admin") router.replace(`/admin${search}`);
       else if (h.startsWith("#guide-")) {
         const slug = h.slice("#guide-".length);
-        if (slug) router.replace(`/guide/${slug}`);
+        if (slug) router.replace(`/guide/${slug}${search}`);
       }
     }
     handleHash();
