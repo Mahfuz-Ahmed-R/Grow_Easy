@@ -146,7 +146,12 @@ export const getGuides = cache(async (): Promise<Guide[]> => {
     if (error || !data || data.length === 0) {
       return getFallbackGuides();
     }
-    return (data as SupabaseRow[]).map(mapRow);
+    const dbGuides = (data as SupabaseRow[]).map(mapRow);
+    const dbSlugs = new Set(dbGuides.map((g) => g.slug));
+    const extra = getFallbackGuides().filter((g) => !dbSlugs.has(g.slug));
+    return [...dbGuides, ...extra].sort(
+      (a, b) => a.featuredOrder - b.featuredOrder
+    );
   } catch {
     return getFallbackGuides();
   }
